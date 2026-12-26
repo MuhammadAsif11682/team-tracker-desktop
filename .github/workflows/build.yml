@@ -15,7 +15,7 @@ jobs:
       - name: Unpack the app
         shell: bash
         run: |
-          unzip -o team-tracker-desktop.zip -d app
+          7z x team-tracker-desktop.zip -oapp -y
           cp config.json app/config.json
       - run: npm install
         working-directory: app
