@@ -16,7 +16,7 @@ jobs:
         shell: bash
         run: |
           7z x team-tracker-desktop.zip -oapp -y
-          cp config.json app/config.json
+                    sed -i.bak 's|new URL(route, serverUrl)|serverUrl + route|' app/src/sync.js
       - run: npm install
         working-directory: app
       - run: npm run dist
