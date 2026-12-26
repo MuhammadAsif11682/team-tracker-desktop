@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'">
+<style>
+body{font:14px system-ui,sans-serif;margin:24px;color:#1b2430}
+input,button{width:100%;box-sizing:border-box;padding:10px;margin:6px 0;font:inherit;border-radius:6px;border:1px solid #c5ccd6}
+button{background:#2563eb;color:#fff;border:0;cursor:pointer}
+button.stop{background:#dc2626} button.plain{background:#e5e7eb;color:#1b2430}
+#time{font-size:44px;text-align:center;margin:16px 0}
+.note{color:#5b6573;font-size:13px}
+</style></head><body>
+<h2>Team Tracker</h2>
+<form id="login">
+  <input id="email" type="email" placeholder="Email" required>
+  <input id="password" type="password" placeholder="Password" required>
+  <button>Sign in</button>
+</form>
+<div id="main" hidden>
+  <div id="who"></div>
+  <div id="time">00:00:00</div>
+  <button id="toggle">Start work</button>
+  <p class="note">While tracking is ON, this app takes a screenshot of all your screens every 3 to 7 minutes and sends it to your company. Nothing is captured when it is OFF. Close private windows before you start.</p>
+  <button id="logout" class="plain">Sign out</button>
+</div>
+<p id="message" class="note"></p>
+<script src="renderer.js"></script>
+</body></html>
