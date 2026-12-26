@@ -1,0 +1,24 @@
+{
+  "name": "team-tracker",
+  "productName": "Team Tracker",
+  "version": "1.0.0",
+  "description": "Time tracker with periodic screenshots for the QA Innovation team",
+  "author": "QA Innovation",
+  "main": "src/main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --publish never" },
+  "devDependencies": { "electron": "^39.0.0", "electron-builder": "^26.0.0" },
+  "build": {
+    "appId": "online.qainnovation.teamtracker",
+    "productName": "Team Tracker",
+    "files": ["src/**/*", "config.json"],
+    "win": { "target": "nsis" },
+    "nsis": { "oneClick": true, "artifactName": "TeamTracker-Setup.${ext}" },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "TeamTracker-Mac.${ext}",
+      "category": "public.app-category.productivity"
+    }
+  }
+}
